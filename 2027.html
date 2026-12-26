@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2027 生日快樂 ✨ Happy Birthday 2027</title>
+    <!-- 載入 Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 載入 Google Fonts 優雅字體 (Noto Serif TC & Playfair Display & Noto Sans TC) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@500;700;900&family=Playfair+Display:ital,wght@0,600;0,800;1,600&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Noto Serif TC"', 'serif'],
+                        display: ['"Playfair Display"', '"Noto Serif TC"', 'serif'],
+                        sans: ['"Noto Sans TC"', 'sans-serif'],
+                    },
+                    colors: {
+                        champagne: {
+                            100: '#fdf6e3',
+                            200: '#f9e7b8',
+                            300: '#f3d280',
+                            400: '#e8b84b',
+                            500: '#d49a2a',
+                            600: '#b3791e',
+                        },
+                        night: {
+                            950: '#070614',
+                            900: '#0f0c29',
+                            800: '#1c1545',
+                            700: '#2b1e5a',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* 深邃夜空藍紫漸層背景與光暈 */
+        body {
+            background: radial-gradient(circle at 50% 15%, #2b1e5a 0%, #141030 45%, #070614 100%);
+            background-attachment: fixed;
+            color: #fdf6e3;
+            overflow-x: hidden;
+            font-family: 'Noto Sans TC', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* 香檳金發光文字 */
+        .gold-text {
+            background: linear-gradient(135deg, #fff6d6 0%, #f3d280 35%, #d49a2a 70%, #f9e7b8 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 28px rgba(243, 210, 128, 0.35);
+        }
+
+        .gold-glow {
+            box-shadow: 0 0 25px rgba(243, 210, 128, 0.25), inset 0 0 15px rgba(243, 210, 128, 0.1);
+        }
+
+        /* 玻璃擬態卡片 */
+        .glass-panel {
+            background: rgba(20, 16, 48, 0.55);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(243, 210, 128, 0.25);
+        }
+
+        /* 蠟燭火焰搖曳動畫 */
+        .flame {
+            transform-origin: center bottom;
+            animation: flicker 0.15s infinite alternate ease-in-out;
+            transition: opacity 0.4s ease, transform 0.4s ease;
+        }
+
+        @keyframes flicker {
+            0% { transform: scale(1) rotate(-2deg); opacity: 0.95; }
+            50% { transform: scale(1.06, 0.96) rotate(1.5deg); opacity: 1; }
+            100% { transform: scale(0.95, 1.08) rotate(-1deg); opacity: 0.9; }
+        }
+
+        .flame-out {
+            opacity: 0 !important;
+            transform: scale(0.2) translateY(-10px) !important;
+            animation: none !important;
+            pointer-events: none;
+        }
+
+        /* 火焰光暈脈動 */
+        .candle-halo {
+            animation: haloPulse 1.8s infinite alternate ease-in-out;
+            transition: opacity 0.5s ease;
+        }
+        @keyframes haloPulse {
+            0% { transform: scale(0.92); opacity: 0.55; }
+            100% { transform: scale(1.12); opacity: 0.85; }
+        }
+
+        /* 輕煙上升動畫 */
+        .smoke-particle {
+            opacity: 0;
+            pointer-events: none;
+        }
+        .smoke-active .smoke-particle {
+            animation: smokeRise 2.2s forwards ease-out;
+        }
+        .smoke-active .smoke-2 { animation-delay: 0.25s; }
+        .smoke-active .smoke-3 { animation-delay: 0.5s; }
+
+        @keyframes smokeRise {
+            0% { opacity: 0; transform: translateY(0) scale(0.5); }
+            25% { opacity: 0.65; }
+            100% { opacity: 0; transform: translateY(-55px) translateX(12px) scale(2.2); }
+        }
+
+        /* 信封 3D 開闔動畫 */
+        .envelope-wrapper {
+            perspective: 1200px;
+        }
+        .envelope-flap {
+            transform-origin: top center;
+            transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1), z-index 0.3s;
+            z-index: 20;
+        }
+        .envelope-open .envelope-flap {
+            transform: rotateX(180deg);
+            z-index: 5;
+        }
+        .letter-card {
+            transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.25s, opacity 0.5s ease;
+            z-index: 10;
+        }
+        .envelope-open .letter-card {
+            transform: translateY(-105px);
+            z-index: 30;
+        }
+        @media (min-width: 640px) {
+            .envelope-open .letter-card {
+                transform: translateY(-125px);
+            }
+        }
+
+        /* 浮動星星背景裝飾 */
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.2; transform: scale(0.8); }
+            50% { opacity: 0.9; transform: scale(1.2); }
+        }
+        .bg-star {
+            position: fixed;
+            background: #fdf6e3;
+            border-radius: 50%;
+            pointer-events: none;
+            animation: twinkle var(--dur, 3s) infinite ease-in-out var(--delay, 0s);
+        }
+
+        /* 標題微幅漂浮 */
+        @keyframes gentleFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-6px); }
+        }
+        .float-slow {
+            animation: gentleFloat 4.5s infinite ease-in-out;
+        }
+
+        /* 按鈕光澤掃過效果 */
+        .btn-shimmer {
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-shimmer::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -75%;
+            width: 50%;
+            height: 200%;
+            background: linear-gradient(to right, rgba(255,255,255,0) 0%, rgba(255,255,255,0.35) 50%, rgba(255,255,255,0) 100%);
+            transform: rotate(25deg);
+            transition: all 0.6s ease;
+        }
+        .btn-shimmer:hover::after {
+            left: 125%;
+        }
+
+        /* 隱藏捲軸但保留滾動 */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #070614;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(243, 210, 128, 0.35);
+            border-radius: 9999px;
+        }
+    </style>
+</head>
+<body class="min-h-screen relative selection:bg-champagne-400/30 selection:text-champagne-100">
+
+    <!-- 全螢幕 Canvas 煙火與粒子特效層 -->
+    <canvas id="fxCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-40"></canvas>
+
+    <!-- 背景微光星點容器 -->
+    <div id="starfield" class="fixed inset-0 pointer-events-none z-0"></div>
+
+    <!-- 頂部功能列：音樂開關與編輯按鈕 -->
+    <header class="fixed top-0 left-0 right-0 z-50 px-4 py-3 sm:px-8 sm:py-4 flex items-center justify-between pointer-events-none">
+        <div class="pointer-events-auto flex items-center gap-2 px-3 py-1.5 rounded-full glass-panel text-champagne-200 text-xs sm:text-sm tracking-widest uppercase">
+            <span class="w-2 h-2 rounded-full bg-champagne-300 animate-pulse"></span>
+            <span>Celebration 2027</span>
+        </div>
+
+        <div class="pointer-events-auto flex items-center gap-2 sm:gap-3">
+            <!-- 生日快樂音樂盒開關 -->
+            <button id="musicToggleBtn" type="button"
+                class="flex items-center gap-2 px-3.5 py-2 rounded-full glass-panel text-champagne-100 hover:bg-champagne-400/20 border border-champagne-300/30 transition-all active:scale-95 text-xs sm:text-sm shadow-lg"
+                aria-label="切換生日快樂旋律">
+                <span id="musicIcon" class="text-base leading-none">🔇</span>
+                <span id="musicText" class="hidden sm:inline">播放旋律</span>
+            </button>
+
+            <!-- 客製化賀卡編輯按鈕 -->
+            <button id="openEditorBtn" type="button"
+                class="flex items-center gap-2 px-3.5 py-2 rounded-full glass-panel text-champagne-100 hover:bg-champagne-400/20 border border-champagne-300/30 transition-all active:scale-95 text-xs sm:text-sm shadow-lg">
+                <span>✎</span>
+                <span>自訂賀卡</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- 主內容區 -->
+    <main class="relative z-10 max-w-4xl mx-auto px-4 pt-24 pb-20 sm:pt-28 flex flex-col items-center">
+
+        <!-- 1. 主視覺區塊：動態標題 -->
+        <section class="text-center float-slow mb-6 sm:mb-8">
+            <p class="font-display italic text-champagne-300/90 text-base sm:text-xl md:text-2xl tracking-[0.2em] mb-2">
+                Happy Birthday 2027
+            </p>
+            <h1 class="font-serif font-black text-4xl sm:text-6xl md:text-7xl tracking-wider gold-text leading-tight">
+                2027 生日快樂
+            </h1>
+            <p class="mt-3 text-champagne-100/80 text-sm sm:text-base max-w-md mx-auto leading-relaxed">
+                致 <span id="heroRecipientName" class="text-champagne-300 font-semibold border-b border-champagne-300/40 pb-0.5 px-1">親愛的壽星</span>，願你在閃耀的 2027 年，所有期盼都如星火般璀璨綻放。
+            </p>
+            <p class="mt-2 text-xs text-champagne-200/50 tracking-wider">
+                ✨ 點擊螢幕任何地方，皆可綻放專屬星光粒子
+            </p>
+        </section>
+
+        <!-- 2. 精緻 SVG 生日蛋糕與吹蠟燭互動區 -->
+        <section class="w-full flex flex-col items-center mb-12 sm:mb-16">
+            <div class="relative w-64 h-64 sm:w-80 sm:h-80 flex items-center justify-center">
+                <!-- 蛋糕後方香檳金光暈 -->
+                <div class="absolute inset-4 rounded-full bg-champagne-400/10 blur-3xl pointer-events-none"></div>
+
+                <!-- SVG 生日蛋糕 (可直接點擊蠟燭吹熄) -->
+                <svg id="birthdayCakeSvg" viewBox="0 0 320 320" class="w-full h-full drop-shadow-[0_20px_35px_rgba(0,0,0,0.6)] select-none cursor-pointer" role="img" aria-label="2027 生日蛋糕，點擊蠟燭可吹熄許願">
+                    <defs>
+                        <!-- 香檳金漸層 -->
+                        <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#fff4cc" />
+                            <stop offset="50%" stop-color="#e8b84b" />
+                            <stop offset="100%" stop-color="#9e6b16" />
+                        </linearGradient>
+                        <!-- 蛋糕底層深莓紫漸層 -->
+                        <linearGradient id="cakeBottomGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                            <stop offset="0%" stop-color="#3c2668" />
+                            <stop offset="100%" stop-color="#22143f" />
+                        </linearGradient>
+                        <!-- 蛋糕上層藍紫漸層 -->
+                        <linearGradient id="cakeTopGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                            <stop offset="0%" stop-color="#4e3382" />
+                            <stop offset="100%" stop-color="#2e1b54" />
+                        </linearGradient>
+                        <!-- 奶油糖霜漸層 -->
+                        <linearGradient id="frostingGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                            <stop offset="0%" stop-color="#fff9e8" />
+                            <stop offset="100%" stop-color="#edd5a4" />
+                        </linearGradient>
+                        <!-- 火焰徑向漸層 -->
+                        <radialGradient id="flameGrad" cx="50%" cy="65%" r="55%">
+                            <stop offset="0%" stop-color="#ffffff" />
+                            <stop offset="35%" stop-color="#ffe066" />
+                            <stop offset="75%" stop-color="#ff8c1a" />
+                            <stop offset="100%" stop-color="rgba(255, 80, 0, 0)" />
+                        </radialGradient>
+                        <!-- 火焰外光暈 -->
+                        <radialGradient id="haloGrad" cx="50%" cy="50%" r="50%">
+                            <stop offset="0%" stop-color="rgba(255, 210, 100, 0.7)" />
+                            <stop offset="100%" stop-color="rgba(255, 210, 100, 0)" />
+                        </radialGradient>
+                    </defs>
+
+                    <!-- 蛋糕盤子 -->
+                    <ellipse cx="160" cy="272" rx="125" ry="22" fill="url(#goldGrad)" opacity="0.9"/>
+                    <ellipse cx="160" cy="268" rx="115" ry="17" fill="#1a1236" />
+                    <ellipse cx="160" cy="268" rx="110" ry="14" fill="none" stroke="url(#goldGrad)" stroke-width="1.5" opacity="0.6"/>
+
+                    <!-- 下層蛋糕本體 -->
+                    <rect x="65" y="196" width="190" height="72" rx="14" fill="url(#cakeBottomGrad)" />
+                    <ellipse cx="160" cy="196" rx="95" ry="16" fill="#523687" />
+                    <!-- 下層金線裝飾 -->
+                    <path d="M65 232 Q112 248 160 232 T255 232" fill="none" stroke="url(#goldGrad)" stroke-width="2.5" opacity="0.85"/>
+                    <!-- 下層珍珠點綴 -->
+                    <g fill="#f9e7b8">
+                        <circle cx="80" cy="252" r="3"/><circle cx="105" cy="256" r="3"/><circle cx="132" cy="258" r="3"/>
+                        <circle cx="160" cy="259" r="3.5"/><circle cx="188" cy="258" r="3"/><circle cx="215" cy="256" r="3"/><circle cx="240" cy="252" r="3"/>
+                    </g>
+                    <!-- 下層融化奶油 -->
+                    <path d="M65 196 Q65 220 79 220 Q92 220 92 206 Q92 228 110 228 Q128 228 128 208 Q128 224 145 224 Q160 224 160 210 Q160 230 180 230 Q198 230 198 209 Q198 222 216 222 Q232 222 232 206 Q232 219 246 219 Q255 219 255 196 Z" fill="url(#frostingGrad)" />
+
+                    <!-- 上層蛋糕本體 -->
+                    <rect x="95" y="132" width="130" height="62" rx="12" fill="url(#cakeTopGrad)" />
+                    <ellipse cx="160" cy="132" rx="65" ry="12" fill="#6343a1" />
+                    <!-- 上層金色 2027 徽章字樣 -->
+                    <text x="160" y="177" text-anchor="middle" fill="url(#goldGrad)" font-family="Playfair Display, serif" font-weight="800" font-size="18" letter-spacing="3">2027</text>
+                    <!-- 上層融化奶油 -->
+                    <path d="M95 132 Q95 152 108 152 Q120 152 120 140 Q120 156 135 156 Q150 156 150 142 Q150 154 166 154 Q182 154 182 140 Q182 155 198 155 Q212 155 212 142 Q225 142 225 132 Z" fill="url(#frostingGrad)" />
+
+                    <!-- 蠟燭互動區 (3 支蠟燭) -->
+                    <g id="candlesGroup">
+                        <!-- 左蠟燭 -->
+                        <g transform="translate(122, 82)">
+                            <rect x="-5" y="14" width="10" height="38" rx="3" fill="url(#goldGrad)" />
+                            <line x1="-5" y1="24" x2="5" y2="20" stroke="#fff9e8" stroke-width="2" opacity="0.7"/>
+                            <line x1="-5" y1="34" x2="5" y2="30" stroke="#fff9e8" stroke-width="2" opacity="0.7"/>
+                            <line x1="0" y1="14" x2="0" y2="6" stroke="#22143f" stroke-width="2" stroke-linecap="round"/>
+                            <!-- 光暈 -->
+                            <circle class="candle-halo" cx="0" cy="-2" r="22" fill="url(#haloGrad)"/>
+                            <!-- 火焰 -->
+                            <path class="flame" d="M0 -18 C8 -5 9 4 0 8 C-9 4 -8 -5 0 -18 Z" fill="url(#flameGrad)"/>
+                            <!-- 輕煙 -->
+                            <g class="smoke-group">
+                                <circle class="smoke-particle smoke-1" cx="0" cy="-4" r="5" fill="#e2d9f3"/>
+                                <circle class="smoke-particle smoke-2" cx="4" cy="-10" r="6" fill="#d5c6ed"/>
+                                <circle class="smoke-particle smoke-3" cx="-3" cy="-14" r="4.5" fill="#f3e8ff"/>
+                            </g>
+                        </g>
+
+                        <!-- 中央主蠟燭 -->
+                        <g transform="translate(160, 72)">
+                            <rect x="-6" y="14" width="12" height="46" rx="3.5" fill="#fff5e0" />
+                            <path d="M-6 26 L6 20 M-6 38 L6 32 M-6 50 L6 44" stroke="#e8b84b" stroke-width="2.5" opacity="0.85"/>
+                            <line x1="0" y1="14" x2="0" y2="5" stroke="#22143f" stroke-width="2" stroke-linecap="round"/>
+                            <!-- 光暈 -->
+                            <circle class="candle-halo" cx="0" cy="-4" r="26" fill="url(#haloGrad)"/>
+                            <!-- 火焰 -->
+                            <path class="flame" d="M0 -22 C9 -7 10 5 0 9 C-10 5 -9 -7 0 -22 Z" fill="url(#flameGrad)"/>
+                            <!-- 輕煙 -->
+                            <g class="smoke-group">
+                                <circle class="smoke-particle smoke-1" cx="0" cy="-6" r="6" fill="#e2d9f3"/>
+                                <circle class="smoke-particle smoke-2" cx="-5" cy="-12" r="7" fill="#d5c6ed"/>
+                                <circle class="smoke-particle smoke-3" cx="5" cy="-16" r="5" fill="#f3e8ff"/>
+                            </g>
+                        </g>
+
+                        <!-- 右蠟燭 -->
+                        <g transform="translate(198, 82)">
+                            <rect x="-5" y="14" width="10" height="38" rx="3" fill="url(#goldGrad)" />
+                            <line x1="-5" y1="24" x2="5" y2="20" stroke="#fff9e8" stroke-width="2" opacity="0.7"/>
+                            <line x1="-5" y1="34" x2="5" y2="30" stroke="#fff9e8" stroke-width="2" opacity="0.7"/>
+                            <line x1="0" y1="14" x2="0" y2="6" stroke="#22143f" stroke-width="2" stroke-linecap="round"/>
+                            <!-- 光暈 -->
+                            <circle class="candle-halo" cx="0" cy="-2" r="22" fill="url(#haloGrad)"/>
+                            <!-- 火焰 -->
+                            <path class="flame" d="M0 -18 C8 -5 9 4 0 8 C-9 4 -8 -5 0 -18 Z" fill="url(#flameGrad)"/>
+                            <!-- 輕煙 -->
+                            <g class="smoke-group">
+                                <circle class="smoke-particle smoke-1" cx="0" cy="-4" r="5" fill="#e2d9f3"/>
+                                <circle class="smoke-particle smoke-2" cx="4" cy="-10" r="6" fill="#d5c6ed"/>
+                                <circle class="smoke-particle smoke-3" cx="-3" cy="-14" r="4.5" fill="#f3e8ff"/>
+                            </g>
+                        </g>
+                    </g>
+                </svg>
+            </div>
+
+            <!-- 互動狀態提示與吹蠟燭按鈕 -->
+            <div class="flex flex-col items-center gap-3 mt-2">
+                <button id="blowCandleBtn" type="button"
+                    class="btn-shimmer px-7 py-3 rounded-full bg-gradient-to-r from-champagne-400 via-champagne-300 to-champagne-500 text-night-950 font-bold text-sm sm:text-base tracking-wide shadow-[0_0_25px_rgba(243,210,128,0.45)] hover:shadow-[0_0_35px_rgba(243,210,128,0.7)] hover:-translate-y-0.5 active:translate-y-0 transition-all cursor-pointer">
+                    ✨ 吹熄蠟燭・許下心願
+                </button>
+                <p id="wishStatusText" class="text-champagne-200/80 text-xs sm:text-sm h-5 transition-all">
+                    點擊按鈕或直接點擊蠟燭火焰，開啟 2027 驚喜煙火
+                </p>
+            </div>
+        </section>
+
+        <!-- 3. 可點擊打開的 2027 祝福信封與卡片 -->
+        <section class="w-full max-w-lg mx-auto mt-4 mb-12 flex flex-col items-center">
+            <h2 class="font-serif text-xl sm:text-2xl text-champagne-200 tracking-wider mb-16 sm:mb-20 flex items-center gap-2">
+                <span class="h-px w-8 bg-champagne-300/40"></span>
+                <span>給你的 2027 祝福信</span>
+                <span class="h-px w-8 bg-champagne-300/40"></span>
+            </h2>
+
+            <div id="envelopeContainer" class="envelope-wrapper relative w-full max-w-[360px] h-[230px] sm:max-w-[420px] sm:h-[260px] cursor-pointer group" role="button" tabindex="0" aria-label="點擊打開或收起生日祝福信封">
+                
+                <!-- 信封背板 -->
+                <div class="absolute inset-0 bg-[#1a133d] rounded-xl border border-champagne-300/35 shadow-[0_20px_50px_rgba(0,0,0,0.65)]"></div>
+
+                <!-- 內部賀卡信紙 (打開時往上滑出) -->
+                <article id="letterCard" class="letter-card absolute left-3 right-3 sm:left-4 sm:right-4 top-3 bottom-3 bg-gradient-to-b from-[#fffaf0] to-[#f7ebd2] text-night-900 rounded-lg p-5 sm:p-6 shadow-xl border border-champagne-400/50 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between border-b border-champagne-400/30 pb-2 mb-3">
+                            <span class="font-display italic text-champagne-600 text-sm sm:text-base font-semibold">Dear <span id="cardRecipientName">親愛的壽星</span>,</span>
+                            <span class="text-xs font-semibold text-champagne-600/80 tracking-widest">2027</span>
+                        </div>
+                        <p id="cardMessage" class="text-xs sm:text-sm leading-relaxed text-slate-700 whitespace-pre-line font-medium">
+                            願你的 2027 年，被滿滿的愛、勇氣與好運溫柔包圍。
+                            每一個晨曦都有新的驚喜，每一次許願都能如期實現。
+                            生日快樂，永遠閃耀如初！
+                        </p>
+                    </div>
+                    <div class="flex items-end justify-between pt-2">
+                        <span class="text-[11px] text-champagne-600/70">✨ 點擊信封可收起</span>
+                        <span id="cardSender" class="font-serif text-xs sm:text-sm font-bold text-night-800">最祝福你的人</span>
+                    </div>
+                </article>
+
+                <!-- 信封前口袋 (三角遮罩) -->
+                <div class="absolute inset-0 z-15 pointer-events-none rounded-xl overflow-hidden" style="z-index: 15;">
+                    <svg viewBox="0 0 400 250" preserveAspectRatio="none" class="w-full h-full">
+                        <polygon points="0,0 200,145 0,250" fill="#231a4f" stroke="rgba(243,210,128,0.18)" stroke-width="1"/>
+                        <polygon points="400,0 200,145 400,250" fill="#20174a" stroke="rgba(243,210,128,0.18)" stroke-width="1"/>
+                        <polygon points="0,250 200,125 400,250" fill="#2b1e5a" stroke="rgba(243,210,128,0.3)" stroke-width="1.5"/>
+                    </svg>
+                </div>
+
+                <!-- 信封上蓋 (旋轉打開) -->
+                <div class="envelope-flap absolute top-0 left-0 right-0 h-[135px] sm:h-[155px] pointer-events-none">
+                    <svg viewBox="0 0 400 150" preserveAspectRatio="none" class="w-full h-full drop-shadow-md">
+                        <polygon points="0,0 400,0 200,145" fill="#322369" stroke="rgba(243,210,128,0.4)" stroke-width="1.5"/>
+                    </svg>
+                    <!-- 香檳金蠟封印章 -->
+                    <div class="absolute left-1/2 bottom-1 -translate-x-1/2 w-12 h-12 rounded-full bg-gradient-to-br from-champagne-200 via-champagne-400 to-champagne-600 shadow-[0_4px_15px_rgba(243,210,128,0.5)] border-2 border-champagne-100/60 flex items-center justify-center group-hover:scale-110 transition-transform">
+                        <span class="font-display font-bold text-night-950 text-xs">27</span>
+                    </div>
+                </div>
+            </div>
+
+            <p id="envelopeHint" class="mt-6 text-champagne-200/70 text-xs sm:text-sm tracking-wide animate-pulse">
+                👆 點擊信封上的「27」蠟封，拆開祝福信
+            </p>
+        </section>
+
+        <!-- 頁尾 -->
+        <footer class="mt-8 text-center text-champagne-200/40 text-xs tracking-widest">
+            <p>MADE WITH WISHES FOR 2027 • HAPPY BIRTHDAY</p>
+        </footer>
+    </main>
+
+    <!-- 自訂賀卡編輯器彈窗 (Modal) -->
+    <div id="editorModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-night-950/75 backdrop-blur-sm">
+        <div class="glass-panel w-full max-w-md rounded-2xl p-6 shadow-2xl border border-champagne-300/40 transform transition-all">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="font-serif text-lg sm:text-xl text-champagne-200 font-bold">自訂 2027 生日賀卡</h3>
+                <button id="closeEditorBtn" type="button" class="w-8 h-8 rounded-full hover:bg-white/10 text-champagne-200 flex items-center justify-center transition-colors">✕</button>
+            </div>
+
+            <form id="customCardForm" class="space-y-4">
+                <div>
+                    <label for="inputRecipient" class="block text-xs text-champagne-200/80 mb-1.5">壽星名字 / 暱稱</label>
+                    <input id="inputRecipient" type="text" maxlength="20" value="親愛的壽星"
+                        class="w-full px-3.5 py-2.5 rounded-xl bg-night-950/70 border border-champagne-300/30 text-champagne-100 placeholder-champagne-200/30 focus:outline-none focus:border-champagne-300 text-sm transition-colors">
+                </div>
+
+                <div>
+                    <label for="inputMessage" class="block text-xs text-champagne-200/80 mb-1.5">祝福內容</label>
+                    <textarea id="inputMessage" rows="4" maxlength="200"
+                        class="w-full px-3.5 py-2.5 rounded-xl bg-night-950/70 border border-champagne-300/30 text-champagne-100 placeholder-champagne-200/30 focus:outline-none focus:border-champagne-300 text-sm leading-relaxed transition-colors resize-none">願你的 2027 年，被滿滿的愛、勇氣與好運溫柔包圍。
+每一個晨曦都有新的驚喜，每一次許願都能如期實現。
+生日快樂，永遠閃耀如初！</textarea>
+                </div>
+
+                <div>
+                    <label for="inputSender" class="block text-xs text-champagne-200/80 mb-1.5">署名</label>
+                    <input id="inputSender" type="text" maxlength="20" value="最祝福你的人"
+                        class="w-full px-3.5 py-2.5 rounded-xl bg-night-950/70 border border-champagne-300/30 text-champagne-100 placeholder-champagne-200/30 focus:outline-none focus:border-champagne-300 text-sm transition-colors">
+                </div>
+
+                <div class="flex items-center justify-end gap-2 pt-2">
+                    <button id="cancelEditorBtn" type="button"
+                        class="px-4 py-2 rounded-full text-sm text-champagne-200/80 hover:bg-white/10 transition-colors">
+                        取消
+                    </button>
+                    <button type="submit"
+                        class="px-5 py-2 rounded-full bg-gradient-to-r from-champagne-400 to-champagne-300 text-night-950 font-bold text-sm hover:brightness-110 transition-all shadow-lg">
+                        套用祝福
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        (function () {
+            // ==========================================
+            // 1. 生成背景微光星點
+            // ==========================================
+            const starfield = document.getElementById('starfield');
+            const starCount = 55;
+            for (let i = 0; i < starCount; i++) {
+                const star = document.createElement('div');
+                star.className = 'bg-star';
+                const size = Math.random() * 2.5 + 1;
+                star.style.width = `${size}px`;
+                star.style.height = `${size}px`;
+                star.style.left = `${Math.random() * 100}%`;
+                star.style.top = `${Math.random() * 100}%`;
+                star.style.setProperty('--dur', `${Math.random() * 3 + 2}s`);
+                star.style.setProperty('--delay', `${Math.random() * 3}s`);
+                starfield.appendChild(star);
+            }
+
+            // ==========================================
+            // 2. Canvas 全螢幕煙火、紙花與點擊星光粒子
+            // ==========================================
+            const canvas = document.getElementById('fxCanvas');
+            const ctx = canvas.getContext('2d');
+            let width = window.innerWidth;
+            let height = window.innerHeight;
+
+            function resizeCanvas() {
+                width = window.innerWidth;
+                height = window.innerHeight;
+                canvas.width = width;
+                canvas.height = height;
+            }
+            window.addEventListener('resize', resizeCanvas);
+            resizeCanvas();
+
+            const particles = [];
+            const confetti = [];
+            const colors = ['#fff4cc', '#f3d280', '#e8b84b', '#ff85a2', '#b388ff', '#64dfdf', '#ffd166'];
+
+            // 綻放煙火 / 星星粒子
+            function createBurst(x, y, count = 28, isBig = false) {
+                for (let i = 0; i < count; i++) {
+                    const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.4;
+                    const speed = isBig ? Math.random() * 6.5 + 2.5 : Math.random() * 3.8 + 1.2;
+                    particles.push({
+                        x,
+                        y,
+                        vx: Math.cos(angle) * speed,
+                        vy: Math.sin(angle) * speed,
+                        radius: isBig ? Math.random() * 2.8 + 1.5 : Math.random() * 2 + 1,
+                        color: colors[Math.floor(Math.random() * colors.length)],
+                        alpha: 1,
+                        decay: isBig ? Math.random() * 0.014 + 0.01 : Math.random() * 0.025 + 0.018,
+                        gravity: isBig ? 0.08 : 0.04
+                    });
+                }
+            }
+
+            // 生成彩色與香檳金紙花
+            function createConfetti(amount = 90) {
+                for (let i = 0; i < amount; i++) {
+                    confetti.push({
+                        x: Math.random() * width,
+                        y: -Math.random() * height * 0.5 - 20,
+                        w: Math.random() * 8 + 5,
+                        h: Math.random() * 4 + 3,
+                        color: colors[Math.floor(Math.random() * colors.length)],
+                        vx: (Math.random() - 0.5) * 3,
+                        vy: Math.random() * 3.5 + 2,
+                        angle: Math.random() * Math.PI * 2,
+                        spin: (Math.random() - 0.5) * 0.16,
+                        opacity: 1
+                    });
+                }
+            }
+
+            // 觸發大型煙火秀
+            let fireworkInterval = null;
+            function launchFireworkShow() {
+                createConfetti(110);
+                let shots = 0;
+                const shoot = () => {
+                    const fx = width * (0.15 + Math.random() * 0.7);
+                    const fy = height * (0.15 + Math.random() * 0.45);
+                    createBurst(fx, fy, 42, true);
+                    shots++;
+                    if (shots >= 8 && fireworkInterval) {
+                        clearInterval(fireworkInterval);
+                        fireworkInterval = null;
+                    }
+                };
+                shoot();
+                if (fireworkInterval) clearInterval(fireworkInterval);
+                fireworkInterval = setInterval(shoot, 520);
+            }
+
+            // 動畫主迴圈
+            function animate() {
+                ctx.clearRect(0, 0, width, height);
+
+                // 繪製煙火與星光粒子
+                for (let i = particles.length - 1; i >= 0; i--) {
+                    const p = particles[i];
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    p.vy += p.gravity;
+                    p.vx *= 0.985;
+                    p.alpha -= p.decay;
+
+                    if (p.alpha <= 0) {
+                        particles.splice(i, 1);
+                        continue;
+                    }
+
+                    ctx.save();
+                    ctx.globalAlpha = p.alpha;
+                    ctx.fillStyle = p.color;
+                    ctx.shadowBlur = 10;
+                    ctx.shadowColor = p.color;
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.restore();
+                }
+
+                // 繪製紙花
+                for (let i = confetti.length - 1; i >= 0; i--) {
+                    const c = confetti[i];
+                    c.x += c.vx + Math.sin(c.y * 0.02) * 0.6;
+                    c.y += c.vy;
+                    c.angle += c.spin;
+
+                    if (c.y > height + 30) {
+                        confetti.splice(i, 1);
+                        continue;
+                    }
+
+                    ctx.save();
+                    ctx.translate(c.x, c.y);
+                    ctx.rotate(c.angle);
+                    ctx.fillStyle = c.color;
+                    ctx.globalAlpha = c.opacity;
+                    ctx.fillRect(-c.w / 2, -c.h / 2, c.w, c.h);
+                    ctx.restore();
+                }
+
+                requestAnimationFrame(animate);
+            }
+            window.addEventListener('load', animate);
+
+            // 點擊或觸控螢幕任何地方綻放小煙火/星光
+            document.addEventListener('pointerdown', (e) => {
+                // 避免在編輯彈窗輸入框內觸發過大干擾
+                if (e.target.closest('input, textarea')) return;
+                createBurst(e.clientX, e.clientY, 18, false);
+            });
+
+            // ==========================================
+            // 3. 吹蠟燭許願互動
+            // ==========================================
+            const blowBtn = document.getElementById('blowCandleBtn');
+            const cakeSvg = document.getElementById('birthdayCakeSvg');
+            const flames = document.querySelectorAll('.flame');
+            const halos = document.querySelectorAll('.candle-halo');
+            const smokeGroups = document.querySelectorAll('.smoke-group');
+            const wishStatusText = document.getElementById('wishStatusText');
+            let isCandlesLit = true;
+
+            function toggleCandles() {
+                if (isCandlesLit) {
+                    // 吹熄蠟燭
+                    flames.forEach(f => f.classList.add('flame-out'));
+                    halos.forEach(h => h.style.opacity = '0');
+                    smokeGroups.forEach(s => {
+                        s.classList.remove('smoke-active');
+                        void s.offsetWidth; // 觸發重繪
+                        s.classList.add('smoke-active');
+                    });
+                    isCandlesLit = false;
+                    blowBtn.innerHTML = '🔥 重新點燃蠟燭';
+                    wishStatusText.textContent = '🎉 心願已送出！願你 2027 一切順遂、夢想成真！';
+                    wishStatusText.classList.add('text-champagne-300', 'font-semibold');
+                    launchFireworkShow();
+                } else {
+                    // 重新點燃
+                    flames.forEach(f => f.classList.remove('flame-out'));
+                    halos.forEach(h => h.style.opacity = '1');
+                    smokeGroups.forEach(s => s.classList.remove('smoke-active'));
+                    isCandlesLit = true;
+                    blowBtn.innerHTML = '✨ 吹熄蠟燭・許下心願';
+                    wishStatusText.textContent = '點擊按鈕或直接點擊蠟燭火焰，開啟 2027 驚喜煙火';
+                    wishStatusText.classList.remove('text-champagne-300', 'font-semibold');
+                }
+            }
+
+            blowBtn.addEventListener('click', toggleCandles);
+            cakeSvg.addEventListener('click', toggleCandles);
+
+            // ==========================================
+            // 4. 信封開闔互動
+            // ==========================================
+            const envelopeContainer = document.getElementById('envelopeContainer');
+            const envelopeHint = document.getElementById('envelopeHint');
+            let isEnvelopeOpen = false;
+
+            function toggleEnvelope() {
+                isEnvelopeOpen = !isEnvelopeOpen;
+                envelopeContainer.classList.toggle('envelope-open', isEnvelopeOpen);
+                if (isEnvelopeOpen) {
+                    envelopeHint.textContent = '💌 再次點擊信封即可收起';
+                    envelopeHint.classList.remove('animate-pulse');
+                    const rect = envelopeContainer.getBoundingClientRect();
+                    createBurst(rect.left + rect.width / 2, rect.top + 40, 24, false);
+                } else {
+                    envelopeHint.textContent = '👆 點擊信封上的「27」蠟封，拆開祝福信';
+                    envelopeHint.classList.add('animate-pulse');
+                }
+            }
+
+            envelopeContainer.addEventListener('click', toggleEnvelope);
+            envelopeContainer.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    toggleEnvelope();
+                }
+            });
+
+            // ==========================================
+            // 5. 自訂賀卡編輯器
+            // ==========================================
+            const editorModal = document.getElementById('editorModal');
+            const openEditorBtn = document.getElementById('openEditorBtn');
+            const closeEditorBtn = document.getElementById('closeEditorBtn');
+            const cancelEditorBtn = document.getElementById('cancelEditorBtn');
+            const customCardForm = document.getElementById('customCardForm');
+
+            const inputRecipient = document.getElementById('inputRecipient');
+            const inputMessage = document.getElementById('inputMessage');
+            const inputSender = document.getElementById('inputSender');
+
+            const heroRecipientName = document.getElementById('heroRecipientName');
+            const cardRecipientName = document.getElementById('cardRecipientName');
+            const cardMessage = document.getElementById('cardMessage');
+            const cardSender = document.getElementById('cardSender');
+
+            function openModal() {
+                editorModal.classList.remove('hidden');
+                editorModal.classList.add('flex');
+            }
+            function closeModal() {
+                editorModal.classList.add('hidden');
+                editorModal.classList.remove('flex');
+            }
+
+            openEditorBtn.addEventListener('click', openModal);
+            closeEditorBtn.addEventListener('click', closeModal);
+            cancelEditorBtn.addEventListener('click', closeModal);
+            editorModal.addEventListener('click', (e) => {
+                if (e.target === editorModal) closeModal();
+            });
+
+            customCardForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const name = inputRecipient.value.trim() || '親愛的壽星';
+                const msg = inputMessage.value.trim() || '願你的 2027 年充滿愛與奇蹟，生日快樂！';
+                const sender = inputSender.value.trim() || '最祝福你的人';
+
+                heroRecipientName.textContent = name;
+                cardRecipientName.textContent = name;
+                cardMessage.textContent = msg;
+                cardSender.textContent = sender;
+
+                closeModal();
+                // 自動打開信封展示修改結果
+                if (!isEnvelopeOpen) {
+                    toggleEnvelope();
+                }
+            });
+
+            // ==========================================
+            // 6. Web Audio API 合成「生日快樂」旋律
+            // ==========================================
+            const musicToggleBtn = document.getElementById('musicToggleBtn');
+            const musicIcon = document.getElementById('musicIcon');
+            const musicText = document.getElementById('musicText');
+
+            let audioCtx = null;
+            let isPlaying = false;
+            let melodyTimer = null;
+
+            // 生日快樂歌音符與拍長 (Hz, ms)
+            const melody = [
+                [261.63, 300], [261.63, 180], [293.66, 480], [261.63, 480], [349.23, 480], [329.63, 900],
+                [261.63, 300], [261.63, 180], [293.66, 480], [261.63, 480], [392.00, 480], [349.23, 900],
+                [261.63, 300], [261.63, 180], [523.25, 480], [440.00, 480], [349.23, 480], [329.63, 480], [293.66, 650],
+                [466.16, 300], [466.16, 180], [440.00, 480], [349.23, 480], [392.00, 480], [349.23, 1000]
+            ];
+            let noteIndex = 0;
+
+            function playTone(freq, duration) {
+                if (!audioCtx) return;
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'triangle'; // 溫潤如音樂盒般的音色
+                osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+
+                gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.14, audioCtx.currentTime + 0.03);
+                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration / 1000);
+
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start();
+                osc.stop(audioCtx.currentTime + duration / 1000 + 0.02);
+            }
+
+            function scheduleNextNote() {
+                if (!isPlaying) return;
+                const [freq, dur] = melody[noteIndex];
+                playTone(freq, dur);
+                noteIndex = (noteIndex + 1) % melody.length;
+                melodyTimer = setTimeout(scheduleNextNote, dur + 45);
+            }
+
+            musicToggleBtn.addEventListener('click', () => {
+                if (!audioCtx) {
+                    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                    audioCtx = new AudioContextClass();
+                }
+                if (audioCtx.state === 'suspended') {
+                    audioCtx.resume();
+                }
+
+                isPlaying = !isPlaying;
+                if (isPlaying) {
+                    musicIcon.textContent = '🎵';
+                    musicText.textContent = '暫停旋律';
+                    musicToggleBtn.classList.add('border-champagne-300', 'bg-champagne-400/20');
+                    scheduleNextNote();
+                } else {
+                    musicIcon.textContent = '🔇';
+                    musicText.textContent = '播放旋律';
+                    musicToggleBtn.classList.remove('border-champagne-300', 'bg-champagne-400/20');
+                    if (melodyTimer) clearTimeout(melodyTimer);
+                }
+            });
+        })();
+    </script>
+</body>
+</html>
